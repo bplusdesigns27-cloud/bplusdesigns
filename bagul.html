@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BAGUL — Online Retail &amp; Assured Gifting Platform</title>
+  <style>
+    :root {
+      --bg-obsidian: #06070a;
+      --card-bg: rgba(16, 20, 30, 0.85);
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --gold-primary: #fbbf24;
+      --gold-light: #fde68a;
+      --gold-dark: #d97706;
+      --neon-blue: #38bdf8;
+      --text-main: #f3f4f6;
+      --text-muted: #9ca3af;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      scroll-behavior: smooth;
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-obsidian);
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(251, 191, 36, 0.12), transparent 35%),
+        radial-gradient(circle at 85% 25%, rgba(56, 189, 248, 0.12), transparent 40%),
+        radial-gradient(circle at 50% 90%, rgba(251, 191, 36, 0.08), transparent 45%);
+      color: var(--text-main);
+      line-height: 1.75;
+      min-height: 100vh;
+    }
+
+    /* Sticky Top Nav */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(6, 7, 10, 0.82);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 14px 20px;
+    }
+
+    .nav-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .brand-mini {
+      font-weight: 800;
+      font-size: 1.25rem;
+      letter-spacing: 3px;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold-primary), var(--gold-dark));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 20px;
+      border: 1px solid transparent;
+      transition: all 0.25s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--gold-primary);
+      border-color: rgba(251, 191, 36, 0.35);
+      background: rgba(251, 191, 36, 0.08);
+    }
+
+    /* Main Wrapper */
+    .wrapper {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 40px 18px 60px;
+    }
+
+    /* Hero Section */
+    .hero {
+      text-align: center;
+      padding: 48px 24px;
+      margin-bottom: 36px;
+      border-radius: 20px;
+      background: linear-gradient(145deg, rgba(22, 27, 40, 0.95), rgba(10, 12, 18, 0.98));
+      border: 1px solid rgba(251, 191, 36, 0.28);
+      box-shadow:
+        0 20px 50px rgba(0, 0, 0, 0.75),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      top: -60px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 280px;
+      height: 120px;
+      background: radial-gradient(circle, rgba(251, 191, 36, 0.28), transparent 70%);
+      pointer-events: none;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 6px 16px;
+      margin-bottom: 16px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--neon-blue);
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 30px;
+    }
+
+    .hero h1 {
+      font-size: 3.4rem;
+      font-weight: 900;
+      letter-spacing: 6px;
+      text-transform: uppercase;
+      background: linear-gradient(180deg, #ffffff 10%, var(--gold-light) 45%, var(--gold-primary) 75%, var(--gold-dark) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 6px 18px rgba(251, 191, 36, 0.3));
+      margin-bottom: 10px;
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      letter-spacing: 0.5px;
+    }
+
+    /* Section Cards */
+    .card {
+      background: var(--card-bg);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 30px 28px;
+      margin-bottom: 24px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(251, 191, 36, 0.35);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.7), 0 0 20px rgba(251, 191, 36, 0.08);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .accent-bar {
+      width: 4px;
+      height: 22px;
+      border-radius: 4px;
+      background: linear-gradient(180deg, var(--gold-primary), var(--neon-blue));
+    }
+
+    h2 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      color: #ffffff;
+    }
+
+    .card p {
+      color: #d1d5db;
+      font-size: 0.98rem;
+    }
+
+    /* Contact Grid */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+      margin-top: 8px;
+    }
+
+    .info-tile {
+      background: rgba(9, 11, 16, 0.85);
+      border: 1px solid rgba(56, 189, 248, 0.2);
+      border-radius: 12px;
+      padding: 14px 18px;
+    }
+
+    .info-label {
+      display: block;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--neon-blue);
+      margin-bottom: 4px;
+      font-weight: 600;
+    }
+
+    .info-value {
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: #f9fafb;
+      word-break: break-word;
+    }
+
+    /* Custom Styled Lists */
+    ul {
+      list-style: none;
+      padding-left: 0;
+    }
+
+    li {
+      position: relative;
+      padding-left: 24px;
+      margin-bottom: 12px;
+      color: #d1d5db;
+      font-size: 0.97rem;
+    }
+
+    li:last-child {
+      margin-bottom: 0;
+    }
+
+    li::before {
+      content: "◆";
+      position: absolute;
+      left: 0;
+      top: 1px;
+      font-size: 0.75rem;
+      color: var(--gold-primary);
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      margin-top: 40px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+
+    footer span {
+      color: var(--gold-primary);
+      font-weight: 600;
+    }
+
+    @media (max-width: 600px) {
+      .hero h1 {
+        font-size: 2.4rem;
+        letter-spacing: 4px;
+      }
+      .card {
+        padding: 22px 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="nav-inner">
+      <div class="brand-mini">BAGUL</div>
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+        <a href="#terms">Terms</a>
+        <a href="#privacy">Privacy</a>
+        <a href="#shipping-refund">Refund &amp; Shipping</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="wrapper">
+    <header class="hero">
+      <div class="badge">Assured Physical Gifting Store</div>
+      <h1>BAGUL</h1>
+      <p>Online Retail &amp; Assured Gifting Platform</p>
+    </header>
+
+    <section id="about" class="card">
+      <div class="card-header">
+        <div class="accent-bar"></div>
+        <h2>About BAGUL</h2>
+      </div>
+      <p>
+        BAGUL is an online retail and assured gifting platform operated by BHARATH G.E. (Founder, B Plus Designs). Customers can browse and purchase curated surprise gift packages and retail vouchers starting from ₹60 to ₹200 and above, with every order guaranteeing a physical retail or gift product delivered directly to their doorstep.
+      </p>
+    </section>
+
+    <section id="contact" class="card">
+      <div class="card-header">
+        <div class="accent-bar"></div>
+        <h2>Contact Us &amp; Legal Information</h2>
+      </div>
+      <div class="contact-grid">
+        <div class="info-tile">
+          <span class="info-label">Owner Name</span>
+          <span class="info-value">BHARATH G.E.</span>
+        </div>
+        <div class="info-tile">
+          <span class="info-label">Brand Name</span>
+          <span class="info-value">BAGUL (B Plus Designs)</span>
+        </div>
+        <div class="info-tile">
+          <span class="info-label">Support Email</span>
+          <span class="info-value">bagulgiftofficial@gmail.com</span>
+        </div>
+        <div class="info-tile">
+          <span class="info-label">Phone / WhatsApp Support</span>
+          <span class="info-value">+91 8838467370</span>
+        </div>
+        <div class="info-tile">
+          <span class="info-label">Location</span>
+          <span class="info-value">Tamil Nadu, India</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="terms" class="card">
+      <div class="card-header">
+        <div class="accent-bar"></div>
+        <h2>Terms &amp; Conditions</h2>
+      </div>
+      <ul>
+        <li>Customers must be 18 years or older and reside in India to place orders on BAGUL.</li>
+        <li>Every purchase guarantees a physical retail or gift product. BAGUL is strictly a retail e-commerce platform and does not offer cash payouts, betting, or gambling.</li>
+        <li>Customers must provide an accurate Indian delivery address and active mobile number to receive their ordered products.</li>
+      </ul>
+    </section>
+
+    <section id="privacy" class="card">
+      <div class="card-header">
+        <div class="accent-bar"></div>
+        <h2>Privacy Policy</h2>
+      </div>
+      <ul>
+        <li>We collect only essential details (name, phone number, email, shipping address, and order ID) to process orders and deliver products.</li>
+        <li>We never store UPI PINs, card numbers, or bank credentials. All payments are securely processed via RBI-authorized payment gateways.</li>
+      </ul>
+    </section>
+
+    <section id="shipping-refund" class="card">
+      <div class="card-header">
+        <div class="accent-bar"></div>
+        <h2>Shipping, Cancellation &amp; Refund Policy</h2>
+      </div>
+      <ul>
+        <li>Physical products are dispatched within 2–3 business days and delivered across India within 7 to 14 business days.</li>
+        <li>Once an order is placed and a gift product is allocated for dispatch, cancellations are not permitted.</li>
+        <li>If payment is debited but the order is not confirmed due to a technical error, a full refund is processed within 5–7 business days. Damaged products reported within 48 hours of delivery with an unboxing video will be replaced free of charge.</li>
+      </ul>
+    </section>
+
+    <footer>
+      &copy; 2026 <span>BAGUL</span> (B Plus Designs). All rights reserved.
+    </footer>
+  </div>
+
+</body>
+</html>
